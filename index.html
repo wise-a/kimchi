@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garlic-Free Cucumber Kimchi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --warm-cream: #fdfaf6;
+            --deep-green: #2d4a22;
+            --accent-red: #b23a2d;
+            --gold-tbsp: #d4a373;
+            --silver-tsp: #a5a5a5;
+        }
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: var(--warm-cream);
+            color: #333;
+        }
+        h1, h2, .playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        .measurement-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            margin-right: 4px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .tbsp { background-color: var(--gold-tbsp); border: 2px solid #bc8a5f; }
+        .tsp { background-color: var(--silver-tsp); border: 2px solid #8e8e8e; }
+        
+        .timer-card {
+            background: white;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .enjoy-section {
+            font-size: 3.5rem;
+            color: var(--deep-green);
+            animation: gentle-grow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes gentle-grow {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        
+        .step-num {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            color: var(--accent-red);
+            opacity: 0.2;
+            font-size: 3rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-16 pt-8">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-[#2d4a22]">Garlic-Free, No-Cook Cucumber Kimchi</h1>
+            <div class="w-24 h-1 bg-[#b23a2d] mx-auto opacity-30"></div>
+        </header>
+
+        <!-- Legend for Measurements -->
+        <div class="flex justify-center gap-6 mb-12 text-sm italic text-gray-600">
+            <div class="flex items-center">
+                <span class="measurement-badge tbsp">TBSP</span> Tablespoon (Large)
+            </div>
+            <div class="flex items-center">
+                <span class="measurement-badge tsp">TSP</span> Teaspoon (Small)
+            </div>
+        </div>
+
+        <!-- Ingredients Section -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-6 border-b border-gray-200 pb-2">Ingredients</h2>
+            <ul class="space-y-4">
+                <li class="flex items-start">
+                    <span class="mr-3 mt-1 text-green-700">✦</span>
+                    <span><strong>Cucumber:</strong> 1 English or 3 Persian cucumbers (sliced)</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 mt-1 text-green-700">✦</span>
+                    <div>
+                        <strong>Salt:</strong> 
+                        <span class="measurement-badge tbsp">1</span>
+                        <span>1 tablespoon (for drawing out water)</span>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 mt-1 text-green-700">✦</span>
+                    <div>
+                        <strong>Soy Sauce:</strong> 
+                        <span class="measurement-badge tbsp">1</span>
+                        <span>1 tablespoon</span>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 mt-1 text-green-700">✦</span>
+                    <div>
+                        <strong>Sesame Oil:</strong> 
+                        <span class="measurement-badge tsp">2</span>
+                        <span>2 teaspoons</span>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="mr-3 mt-1 text-green-700">✦</span>
+                    <div>
+                        <strong>Chili Flakes:</strong> 
+                        <span class="measurement-badge tsp">1</span>
+                        <span>1 teaspoon Red Chili Flakes (start with less and add more to taste)</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Instructions Section -->
+        <section class="mb-16">
+            <h2 class="text-2xl font-bold mb-8 border-b border-gray-200 pb-2">Instructions</h2>
+            
+            <div class="space-y-12">
+                <!-- Step 1 -->
+                <div class="relative pl-4">
+                    <span class="step-num absolute -top-4 -left-2">1</span>
+                    <div class="relative z-10">
+                        <h3 class="font-bold text-lg mb-2">Salt</h3>
+                        <p class="leading-relaxed">Place sliced cucumbers in a bowl and toss with the <span class="measurement-badge tbsp">1</span> 1 tablespoon of salt. Let sit for 15 minutes to draw out water.</p>
+                        
+                        <!-- Timer Feature -->
+                        <div id="timerContainer" class="timer-card rounded-xl p-6 mt-6 max-w-xs transition-all">
+                            <div class="text-center">
+                                <p class="text-xs uppercase tracking-widest text-gray-400 mb-2">Salting Timer</p>
+                                <div id="timerDisplay" class="text-4xl font-light mb-4 playfair">15:00</div>
+                                <button id="timerBtn" class="bg-[#2d4a22] text-white px-6 py-2 rounded-full text-sm hover:bg-opacity-90 transition-all active:scale-95">
+                                    Start 15-Min Timer
+                                </button>
+                                <button id="resetBtn" class="hidden text-gray-400 text-xs mt-4 block mx-auto underline">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative pl-4">
+                    <span class="step-num absolute -top-4 -left-2">2</span>
+                    <div class="relative z-10">
+                        <h3 class="font-bold text-lg mb-2">Drain</h3>
+                        <p class="leading-relaxed">Pour out the water that accumulated. Squeeze cucumbers gently to remove excess liquid. Do not rinse.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative pl-4">
+                    <span class="step-num absolute -top-4 -left-2">3</span>
+                    <div class="relative z-10">
+                        <h3 class="font-bold text-lg mb-2">Mix</h3>
+                        <p class="leading-relaxed">Add the soy sauce, sesame oil, and chili flakes directly to the cucumbers. Toss well to coat.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative pl-4">
+                    <span class="step-num absolute -top-4 -left-2">4</span>
+                    <div class="relative z-10">
+                        <h3 class="font-bold text-lg mb-2 text-[#2d4a22]">Eat</h3>
+                        <p class="leading-relaxed font-bold italic">Enjoy immediately.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Note Section -->
+        <footer class="mb-24 bg-red-50 p-6 rounded-lg border-l-4 border-[#b23a2d]">
+            <p class="text-sm italic leading-relaxed">
+                <strong>Note:</strong> If it tastes too salty or spicy, add a pinch of sugar to balance it out.
+            </p>
+        </footer>
+
+        <!-- Final Enjoy Section -->
+        <div class="text-center pb-32">
+            <div class="enjoy-section playfair italic font-black">
+                enjoy!
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container (Custom Message Box) -->
+    <div id="notification" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#2d4a22] text-white px-8 py-4 rounded-lg shadow-2xl opacity-0 transition-opacity pointer-events-none text-center">
+        <p class="font-bold">Timer Finished!</p>
+        <p class="text-sm">Time to drain the cucumbers.</p>
+    </div>
+
+    <script>
+        let countdown;
+        let timeLeft = 15 * 60; // 15 minutes in seconds
+        let isRunning = false;
+
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerBtn = document.getElementById('timerBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const notification = document.getElementById('notification');
+
+        function updateDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerDisplay.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+        }
+
+        function showNotification() {
+            notification.classList.remove('opacity-0');
+            notification.classList.add('opacity-100');
+            setTimeout(() => {
+                notification.classList.remove('opacity-100');
+                notification.classList.add('opacity-0');
+            }, 5000);
+        }
+
+        timerBtn.addEventListener('click', () => {
+            if (isRunning) {
+                clearInterval(countdown);
+                timerBtn.textContent = 'Resume Timer';
+                isRunning = false;
+            } else {
+                isRunning = true;
+                timerBtn.textContent = 'Pause Timer';
+                resetBtn.classList.remove('hidden');
+                
+                countdown = setInterval(() => {
+                    timeLeft--;
+                    updateDisplay();
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(countdown);
+                        showNotification();
+                        timerBtn.textContent = 'Finished!';
+                        timerBtn.disabled = true;
+                        isRunning = false;
+                    }
+                }, 1000);
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            clearInterval(countdown);
+            timeLeft = 15 * 60;
+            updateDisplay();
+            isRunning = false;
+            timerBtn.textContent = 'Start 15-Min Timer';
+            timerBtn.disabled = false;
+            resetBtn.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
